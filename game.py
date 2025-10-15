@@ -25,35 +25,34 @@ def main():
         try:
             roll = int(input("How many dice do you want to roll? "))
         except ValueError:
-            print("❌ Please enter a valid number of dice!")
+            print("Please enter a valid number of dice!")
             continue
 
         player_roll = rolldice(roll)
-        print("🎲 You rolled points:", player_roll)
+        print("You rolled points:", player_roll)
         player_points += player_roll
-        print("📊 Your total points:", player_points)
+        print("Your total points:", player_points)
 
         if player_points >= MAXPOINTS:
             break  
 
-        # Computer's turn (aggressive if losing)
         if comp_points < player_points:
-            rn = rd.randint(3, 6)  # more dice if losing
+            rn = rd.randint(3, 6)  
         else:
-            rn = rd.randint(1, 3)  # safer if winning
+            rn = rd.randint(1, 3)
 
-        print(f"\n💻 Computer is rolling {rn} dice(s)...")
+        print(f"\nComputer is rolling {rn} dice(s)...")
         comp_roll = rolldice(rn)
-        print("💻 Computer rolled points:", comp_roll)
+        print("Computer rolled points:", comp_roll)
         comp_points += comp_roll
-        print("📊 Computer total points:", comp_points)
+        print("Computer total points:", comp_points)
         print("------------------------------------------")
 
     if player_points >= MAXPOINTS and comp_points >= MAXPOINTS:
-        print("\n🤝 It's a tie!\n")
+        print("\nIt's a tie!\n")
     elif player_points >= MAXPOINTS:
-        print("\n🎉 You win!\n")
+        print("\nYou win!\n")
     else:
-        print("\n💻 Computer wins!\n")
+        print("\nComputer wins!\n")
 
 main()
